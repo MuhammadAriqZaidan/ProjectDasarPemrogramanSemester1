@@ -2,7 +2,7 @@ package Pertemuan14;
 
 public class Kafe19 {
     public static void main(String[] args) {
-        Menu("Andi", true);
+        Menu(true, "Andi");
         System.out.println("Jumlah menu: " + jumlahMenu());
     }
 
