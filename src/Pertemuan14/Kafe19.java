@@ -1,19 +1,29 @@
 package Pertemuan14;
 
-import java.util.Scanner;
-
 public class Kafe19 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Nama pelanggan: ");
-        String nama = sc.nextLine();
-        System.out.print("Apakah member? (y/n): ");
-        boolean isMember = sc.next().equalsIgnoreCase("y");
-        System.out.print("Jam kunjung (0-23): ");
-        int jam = sc.nextInt();
-        Menu(nama, isMember, jam);
-        System.out.println("Jumlah menu: " + jumlahMenu());
+    
+    public static void ubahNama(String nama) {
+        nama = "Tamu";
+        System.out.println("Di dalam fungsi: " + nama);
     }
+
+    public static void main(String[] args) {
+        String nama = "Andi";
+        ubahNama(nama);
+        System.out.println("Di main: " + nama);
+    }
+
+    // public static void main(String[] args) {
+    // Scanner sc = new Scanner(System.in);
+    // System.out.print("Nama pelanggan: ");
+    // String nama = sc.nextLine();
+    // System.out.print("Apakah member? (y/n): ");
+    // boolean isMember = sc.next().equalsIgnoreCase("y");
+    // System.out.print("Jam kunjung (0-23): ");
+    // int jam = sc.nextInt();
+    // Menu(nama, isMember, jam);
+    // System.out.println("Jumlah menu: " + jumlahMenu());
+    // }
 
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
