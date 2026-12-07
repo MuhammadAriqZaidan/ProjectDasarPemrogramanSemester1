@@ -1,29 +1,28 @@
 package Pertemuan14;
 
+import java.util.Scanner;
+
 public class Kafe19 {
-    
-    public static void ubahNama(String nama) {
-        nama = "Tamu";
-        System.out.println("Di dalam fungsi: " + nama);
-    }
-
     public static void main(String[] args) {
-        String nama = "Andi";
-        ubahNama(nama);
-        System.out.println("Di main: " + nama);
+        Scanner sc = new Scanner(System.in);
+        Menu("Andi", true, 15);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
+
+        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
     }
 
-    // public static void main(String[] args) {
-    // Scanner sc = new Scanner(System.in);
-    // System.out.print("Nama pelanggan: ");
-    // String nama = sc.nextLine();
-    // System.out.print("Apakah member? (y/n): ");
-    // boolean isMember = sc.next().equalsIgnoreCase("y");
-    // System.out.print("Jam kunjung (0-23): ");
-    // int jam = sc.nextInt();
-    // Menu(nama, isMember, jam);
-    // System.out.println("Jumlah menu: " + jumlahMenu());
-    // }
+    public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = { 15000, 20000, 22000, 12000, 10000, 18000 };
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
 
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
