@@ -3,25 +3,39 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe19 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Menu("Andi", true, 15);
+public static void main(String[] args) {
+        int totalHarga = 0;
+        while (true) {
+            Scanner sc = new Scanner(System.in);
+            Menu("Andi", true, 15);
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan \n(Nomor menu (0 = selesai): ): ");
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+            int pilihanMenu = sc.nextInt();
+            if (pilihanMenu == 0) {
+                break;
+            }
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
+            if (banyakItem <= 0) {
+                System.out.println("Jumlah item harus lebih dari 0");
+                continue;
+            }
+            totalHarga += hitungTotalHarga19(pilihanMenu, banyakItem);
 
-        hitungTotalHarga19(pilihanMenu, banyakItem);
+        }
 
-        System.out.println("Total harga untuk pesanan Anda: Rp");
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalHarga);
     }
 
     public static int hitungTotalHarga19(int pilihanMenu, int banyakItem) {
         int[] hargaItems = { 15000, 20000, 22000, 12000, 10000, 18000 };
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
-        
+        return hargaTotal;
     }
 
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
