@@ -3,11 +3,19 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe19 {
-public static void main(String[] args) {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        boolean isMember = true;
+
+        Menu("Andi", isMember, 15);
+
+        System.out.print("Masukkan kode diskon yang Anda miliki (ketik - jika tidak ada): ");
+        String kodePromo = sc.nextLine();
+
         int totalHarga = 0;
         while (true) {
-            Scanner sc = new Scanner(System.in);
-            Menu("Andi", true, 15);
+
             System.out.print("\nMasukkan nomor menu yang ingin Anda pesan \n(Nomor menu (0 = selesai): ): ");
 
             int pilihanMenu = sc.nextInt();
@@ -28,7 +36,11 @@ public static void main(String[] args) {
 
         }
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalHarga);
+        int diskon = hitungDiskon(totalHarga, kodePromo, isMember);
+        System.out.println("Total harga    : Rp" + totalHarga);
+        System.out.println("Diskon         : Rp" + diskon);
+        System.out.println("Total dibayar  : Rp" + (totalHarga - diskon));
+        sc.close();
     }
 
     public static int hitungTotalHarga19(int pilihanMenu, int banyakItem) {
@@ -60,5 +72,20 @@ public static void main(String[] args) {
 
     public static int jumlahMenu() {
         return 6;
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int persen = 0;
+        if (kodePromo.equals("DISKON50")) {
+            persen = 50;
+        } else if (kodePromo.equals("DISKON30")) {
+            persen = 30;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+        if (isMember) {
+            persen += 10;
+        }
+        return total * persen / 100;
     }
 }
