@@ -6,7 +6,7 @@ public class HitungBalok19 {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        int p, l, t, L, vol;
+        int p, l, t, L, vol, LuasPermukaan;
 
         System.out.println("Masukkan panjang");
         p = input.nextInt();
@@ -22,6 +22,9 @@ public class HitungBalok19 {
 
         vol = hitungVolume(p, l, t);
         System.out.println("Volume Balok adalah " + vol);
+
+        LuasPermukaan = hitungLuasPermukaanBalok(p, l, t);
+        System.out.println("Luas permukaan Balok adalah " + LuasPermukaan);
         input.close();
     }
 
@@ -35,11 +38,10 @@ public class HitungBalok19 {
         return volume;
     }
 
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
 
-
-
-
-    
     public class LacakFungsi {
         static int kali2(int x) {
             return x * 2;
